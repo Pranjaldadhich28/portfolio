@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranjal Dadhich | Developer Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            cyan: '#00f3ff',
+                            purple: '#bc13fe',
+                            pink: '#ff003c',
+                            blue: '#0066ff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* Base & Custom Scrollbar */
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #bc13fe; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00f3ff; }
+
+        /* Custom Glowing Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px; height: 8px;
+            background-color: #00f3ff;
+            box-shadow: 0 0 10px #00f3ff;
+        }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 2px solid #bc13fe;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.5);
+            transition: width 0.2s, height 0.2s, border-color 0.2s;
+        }
+
+        /* Glassmorphism & Neon */
+        .glass-panel {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .neon-text-cyan { text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff; }
+        .neon-text-purple { text-shadow: 0 0 10px #bc13fe, 0 0 20px #bc13fe; }
+        .neon-text-pink { text-shadow: 0 0 10px #ff003c, 0 0 20px #ff003c; }
+        .neon-border:hover {
+            border-color: #00f3ff;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5), inset 0 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        /* Animations */
+        #particles-js {
+            position: fixed;
+            width: 100%; height: 100%;
+            z-index: -1;
+            top: 0; left: 0;
+        }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        .pulse-glow { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 243, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
+        }
+        
+        .progress-bar { width: 0; transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* Loader */
+        #loader {
+            position: fixed; z-index: 10000;
+            width: 100%; height: 100%;
+            background: #050505;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-circle {
+            width: 80px; height: 80px;
+            border: 4px solid transparent;
+            border-top-color: #00f3ff;
+            border-bottom-color: #bc13fe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <div id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div id="particles-js"></div>
+
+    <nav class="fixed w-full z-50 glass-panel border-b-0 py-4 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-mono text-white tracking-wider group">
+                <span class="text-cyber-cyan group-hover:text-cyber-purple transition-colors"><</span>Pranjal<span class="text-cyber-cyan group-hover:text-cyber-purple transition-colors">/></span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#hero" class="text-gray-300 hover:text-cyber-cyan hover:neon-text-cyan transition-all">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-cyber-purple hover:neon-text-purple transition-all">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-cyber-cyan hover:neon-text-cyan transition-all">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-cyber-purple hover:neon-text-purple transition-all">Projects</a>
+                <a href="#education" class="text-gray-300 hover:text-cyber-cyan hover:neon-text-cyan transition-all">Education</a>
+            </div>
+            <a href="#contact" class="hidden md:block px-6 py-2 border border-cyber-cyan text-cyber-cyan rounded-full hover:bg-cyber-cyan hover:text-black transition-all pulse-glow font-semibold">
+                Connect
+            </a>
+            <button class="md:hidden text-cyber-cyan text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section id="hero" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-cyber-purple/10 to-cyber-cyan/10 z-0"></div>
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <p class="text-cyber-cyan font-mono mb-4 text-lg">System.out.println("Hello World");</p>
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">
+                    Hi, I'm <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-purple neon-text-cyan">
+                        Pranjal Dadhich
+                    </span>
+                </h1>
+                <div class="text-2xl md:text-3xl font-light mb-6 text-gray-300 h-10">
+                    <span id="typed-text" class="font-mono text-cyber-pink"></span>
+                </div>
+                <p class="text-gray-400 mb-8 max-w-lg text-lg">
+                    A passionate B.Tech student building the digital future. Transforming complex problems into stunning, modern web architectures with Python, Django, and Tailwind CSS.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-cyber-cyan to-blue-600 text-white rounded-lg font-bold hover:shadow-[0_0_20px_rgba(0,243,255,0.6)] transition-all">
+                        <i class="fas fa-rocket mr-2"></i> View Projects
+                    </a>
+                    <a href="#contact" class="px-8 py-3 glass-panel border border-cyber-purple text-cyber-purple rounded-lg font-bold hover:bg-cyber-purple hover:text-white transition-all hover:shadow-[0_0_20px_rgba(188,19,254,0.6)]">
+                        <i class="fas fa-envelope mr-2"></i> Contact Me
+                    </a>
+                </div>
+                <div class="mt-10 flex gap-6 text-2xl">
+                    <a href="https://github.com/Pranjaldadhich28" target="_blank" class="text-gray-400 hover:text-cyber-cyan transition-colors hover:-translate-y-1 transform"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/pranjal-dadhich-250636338" target="_blank" class="text-gray-400 hover:text-cyber-purple transition-colors hover:-translate-y-1 transform"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com/pranjaldadhich28" target="_blank" class="text-gray-400 hover:text-cyber-pink transition-colors hover:-translate-y-1 transform"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="relative float-anim hidden md:block" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="absolute inset-0 bg-gradient-to-tr from-cyber-cyan to-cyber-purple rounded-full blur-[80px] opacity-30"></div>
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Cyberpunk Developer" 
+                     class="relative z-10 rounded-2xl border-2 border-cyber-cyan shadow-[0_0_40px_rgba(0,243,255,0.4)] object-cover h-[500px] w-full mix-blend-screen grayscale hover:grayscale-0 transition-all duration-500">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center" data-aos="fade-up">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-purple to-cyber-pink">01.</span> About Me
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="glass-panel p-8 rounded-2xl neon-border transition-all" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-cyber-cyan mb-4 font-mono">Initializing Profile...</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        I am a 2nd-year B.Tech Computer Science student with a strong foundation in C programming and an active focus on full-stack development using Python and Django. I am passionate about problem-solving and eager to gain real-world experience through an internship in the tech industry.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-4 py-1 bg-cyber-cyan/10 border border-cyber-cyan/30 rounded-full text-cyber-cyan text-sm">Full-Stack Dev</span>
+                        <span class="px-4 py-1 bg-cyber-purple/10 border border-cyber-purple/30 rounded-full text-cyber-purple text-sm">Python & Django</span>
+                        <span class="px-4 py-1 bg-cyber-pink/10 border border-cyber-pink/30 rounded-full text-cyber-pink text-sm">Data Structures</span>
+                        <span class="px-4 py-1 bg-blue-500/10 border border-blue-500/30 rounded-full text-blue-400 text-sm">Git & GitHub</span>
+                        <span class="px-4 py-1 bg-green-500/10 border border-green-500/30 rounded-full text-green-400 text-sm">Problem Solving</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-2xl text-center neon-border flex flex-col justify-center tilt-card" data-aos="zoom-in" data-aos-delay="100">
+                        <i class="fas fa-graduation-cap text-4xl text-cyber-cyan mb-3"></i>
+                        <h4 class="text-4xl font-bold text-white mb-1"><span class="stat-counter" data-target="8">0</span>.72</h4>
+                        <p class="text-gray-400 text-sm">Current CGPA</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl text-center neon-border flex flex-col justify-center tilt-card" data-aos="zoom-in" data-aos-delay="200">
+                        <i class="fas fa-code text-4xl text-cyber-purple mb-3"></i>
+                        <h4 class="text-4xl font-bold text-white mb-1 stat-counter" data-target="3">0</h4>
+                        <p class="text-gray-400 text-sm">Major Projects Built</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-2xl text-center neon-border flex flex-col justify-center col-span-2 tilt-card" data-aos="zoom-in" data-aos-delay="300">
+                        <i class="fas fa-laptop-code text-4xl text-cyber-pink mb-3"></i>
+                        <h4 class="text-2xl font-bold text-white mb-1">Software Internship</h4>
+                        <p class="text-gray-400 text-sm">Actively Seeking Opportunities</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 relative bg-cyber-dark/50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-blue-500">02.</span> Tech Stack
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-16">
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-mono text-cyber-cyan mb-8 flex items-center"><i class="fas fa-terminal mr-3"></i> Languages</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-gray-300">C Programming</span>
+                                <span class="text-cyber-cyan">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-cyber-cyan h-2 rounded-full progress-bar shadow-[0_0_10px_#00f3ff]" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-gray-300">Python</span>
+                                <span class="text-cyber-purple">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-cyber-purple h-2 rounded-full progress-bar shadow-[0_0_10px_#bc13fe]" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-gray-300">Java (Learning)</span>
+                                <span class="text-cyber-pink">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-cyber-pink h-2 rounded-full progress-bar shadow-[0_0_10px_#ff003c]" data-width="60%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-medium text-gray-300">HTML / CSS</span>
+                                <span class="text-blue-500">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full progress-bar shadow-[0_0_10px_#0066ff]" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-mono text-cyber-purple mb-8 flex items-center"><i class="fas fa-layer-group mr-3"></i> Core Skills</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fab fa-python text-3xl text-cyber-cyan mb-2"></i>
+                            <h4 class="font-semibold text-sm">Django</h4>
+                        </div>
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fas fa-wind text-3xl text-cyber-purple mb-2"></i>
+                            <h4 class="font-semibold text-sm">Tailwind CSS</h4>
+                        </div>
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fas fa-network-wired text-3xl text-cyber-pink mb-2"></i>
+                            <h4 class="font-semibold text-sm">Data Structures</h4>
+                        </div>
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fab fa-git-alt text-3xl text-orange-500 mb-2"></i>
+                            <h4 class="font-semibold text-sm">Git & GitHub</h4>
+                        </div>
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fas fa-brain text-3xl text-blue-400 mb-2"></i>
+                            <h4 class="font-semibold text-sm">Problem Solving</h4>
+                        </div>
+                        <div class="glass-panel p-4 rounded-lg text-center neon-border hover:-translate-y-2 transition-transform cursor-pointer tilt-card">
+                            <i class="fas fa-users text-3xl text-green-400 mb-2"></i>
+                            <h4 class="font-semibold text-sm">Team Collab</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-pink to-cyber-purple">03.</span> Featured Projects
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="glass-panel rounded-xl overflow-hidden group border border-gray-800 hover:border-cyber-cyan transition-all duration-500 tilt-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-black to-transparent z-10"></div>
+                        <i class="fas fa-users-cog text-6xl text-gray-700 group-hover:text-cyber-cyan transition-colors duration-500 relative z-20"></i>
+                    </div>
+                    <div class="p-6 relative z-20">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:neon-text-cyan transition-all">Student Management System</h3>
+                        <p class="text-gray-400 text-sm mb-4 h-24">Developed a full-stack system to implement CRUD operations. Enabled users to upload/manage profiles and photos. Implemented an admin panel to manage and record student attendance for multiple subjects.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono text-cyber-cyan">Python</span>
+                            <span class="text-xs font-mono text-cyber-purple">Django</span>
+                            <span class="text-xs font-mono text-blue-400">SQLite</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                            <a href="https://github.com/Pranjaldadhich28/student-management-system.git" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i> Code</a>
+                            <a href="#" class="text-xs font-bold text-cyber-cyan flex items-center hover:neon-text-cyan">LIVE DEMO <i class="fas fa-external-link-alt ml-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden group border border-gray-800 hover:border-cyber-pink transition-all duration-500 tilt-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-black to-transparent z-10"></div>
+                        <i class="fas fa-seedling text-6xl text-gray-700 group-hover:text-cyber-pink transition-colors duration-500 relative z-20"></i>
+                    </div>
+                    <div class="p-6 relative z-20">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:neon-text-pink transition-all">Crop Recommendation System</h3>
+                        <p class="text-gray-400 text-sm mb-4 h-24">Built a system suggesting suitable crops based on environmental conditions. Implemented user account management and proposed/developed a chatbot feature to assist users with agricultural queries.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono text-cyber-cyan">Python</span>
+                            <span class="text-xs font-mono text-cyber-purple">Django</span>
+                            <span class="text-xs font-mono text-cyber-pink">AI/Chatbot</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i> Code</a>
+                            <a href="#" class="text-xs font-bold text-cyber-pink flex items-center hover:neon-text-pink">LIVE DEMO <i class="fas fa-external-link-alt ml-2"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-xl overflow-hidden group border border-gray-800 hover:border-cyber-purple transition-all duration-500 tilt-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 bg-gray-900 relative overflow-hidden flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-t from-cyber-black to-transparent z-10"></div>
+                        <i class="fas fa-file-invoice text-6xl text-gray-700 group-hover:text-cyber-purple transition-colors duration-500 relative z-20"></i>
+                    </div>
+                    <div class="p-6 relative z-20">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:neon-text-purple transition-all">Resume AI Advisor</h3>
+                        <p class="text-gray-400 text-sm mb-4 h-24">Engineered a pipeline analyzing targeted job roles to inject critical keywords into uploaded resumes. Integrates a dynamic mock simulator generating domain-specific interview questions with instant evaluation metrics.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-xs font-mono text-cyber-cyan">Python</span>
+                            <span class="text-xs font-mono text-cyber-purple">Django</span>
+                            <span class="text-xs font-mono text-cyber-pink">GenAI API</span>
+                        </div>
+                        <div class="flex justify-between items-center border-t border-gray-800 pt-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i> Code</a>
+                            <span class="text-xs font-mono text-cyber-purple uppercase tracking-wider animate-pulse font-bold">In Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-20 relative bg-cyber-dark/30">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-bold mb-16 text-center" data-aos="fade-up">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyber-cyan">04.</span> Education
+            </h2>
+
+            <div class="relative border-l-2 border-cyber-cyan/30 ml-3 md:ml-0">
+                <div class="mb-10 ml-8 relative" data-aos="fade-right">
+                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-cyber-black border-2 border-cyber-cyan shadow-[0_0_10px_#00f3ff] pulse-glow"></span>
+                    <div class="glass-panel p-6 rounded-xl neon-border">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
+                            <h3 class="text-xl font-bold text-white">B.Tech in Computer Science</h3>
+                            <span class="text-cyber-cyan font-mono text-sm">Expected: 2028</span>
+                        </div>
+                        <h4 class="text-cyber-purple text-md mb-3">Government Women's Engineering College, Ajmer</h4>
+                        <p class="text-gray-400 text-sm">
+                            Currently a 2nd-year student. Developing a strong foundation in problem-solving, algorithms, and software engineering principles. <strong>CGPA: 8.72/10</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-10 ml-8 relative" data-aos="fade-right" data-aos-delay="100">
+                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-cyber-black border-2 border-cyber-purple shadow-[0_0_10px_#bc13fe]"></span>
+                    <div class="glass-panel p-6 rounded-xl border border-gray-800 hover:border-cyber-purple transition-colors">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
+                            <h3 class="text-xl font-bold text-white">Senior Secondary (12th)</h3>
+                            <span class="text-cyber-purple font-mono text-sm">Completed</span>
+                        </div>
+                        <h4 class="text-gray-300 text-md mb-3">New Look Central School, Bhilwara (Rajasthan)</h4>
+                        <p class="text-gray-400 text-sm">Score: <strong>74%</strong></p>
+                    </div>
+                </div>
+
+                <div class="mb-10 ml-8 relative" data-aos="fade-right" data-aos-delay="200">
+                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full bg-cyber-black border-2 border-cyber-pink shadow-[0_0_10px_#ff003c]"></span>
+                    <div class="glass-panel p-6 rounded-xl border border-gray-800 hover:border-cyber-pink transition-colors">
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-2">
+                            <h3 class="text-xl font-bold text-white">Secondary (10th)</h3>
+                            <span class="text-cyber-pink font-mono text-sm">Completed</span>
+                        </div>
+                        <h4 class="text-gray-300 text-md mb-3">New Look Central School, Bhilwara (Rajasthan)</h4>
+                        <p class="text-gray-400 text-sm">Score: <strong>88%</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 relative">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8" data-aos="fade-up">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan to-cyber-purple">05.</span> Initialize Connection
+            </h2>
+            <p class="text-gray-400 max-w-xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="100">
+                Looking for an internship opportunity or want to collaborate on a project? Let's connect!
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <a href="https://www.linkedin.com/in/pranjal-dadhich-250636338" target="_blank" class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center group hover:bg-cyber-cyan/10 transition-all border border-gray-800 hover:border-cyber-cyan hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] tilt-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fab fa-linkedin text-4xl text-gray-500 group-hover:text-cyber-cyan transition-colors mb-4 group-hover:scale-110 transform duration-300"></i>
+                    <span class="text-sm font-bold text-gray-300 group-hover:text-white">LinkedIn Profile</span>
+                </a>
+                
+                <a href="mailto:dadhichpranjal28@gmail.com" class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center group hover:bg-cyber-purple/10 transition-all border border-gray-800 hover:border-cyber-purple hover:shadow-[0_0_20px_rgba(188,19,254,0.4)] tilt-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-envelope text-4xl text-gray-500 group-hover:text-cyber-purple transition-colors mb-4 group-hover:scale-110 transform duration-300"></i>
+                    <span class="text-sm font-bold text-gray-300 group-hover:text-white">dadhichpranjal28@gmail.com</span>
+                </a>
+
+                <a href="https://instagram.com/pranjaldadhich28" target="_blank" class="glass-panel p-6 rounded-xl flex flex-col items-center justify-center group hover:bg-cyber-pink/10 transition-all border border-gray-800 hover:border-cyber-pink hover:shadow-[0_0_20px_rgba(255,0,60,0.4)] tilt-card" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fab fa-instagram text-4xl text-gray-500 group-hover:text-cyber-pink transition-colors mb-4 group-hover:scale-110 transform duration-300"></i>
+                    <span class="text-sm font-bold text-gray-300 group-hover:text-white">@pranjaldadhich28</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-900 bg-cyber-black relative z-10 mt-10">
+        <div class="container mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-500 text-sm mb-4 md:mb-0 font-mono">
+                <span class="text-cyber-cyan">const</span> <span class="text-white">developer</span> = <span class="text-cyber-purple">new</span> PranjalDadhich();
+            </p>
+            <p class="text-gray-600 text-sm">
+                &copy; 2026 Developed with <i class="fas fa-heart text-cyber-pink mx-1 pulse-glow"></i> by Pranjal.
+            </p>
+            <a href="#hero" class="mt-4 md:mt-0 w-10 h-10 glass-panel rounded-full flex items-center justify-center text-cyber-cyan hover:bg-cyber-cyan hover:text-black transition-all shadow-[0_0_10px_rgba(0,243,255,0.3)]">
+                <i class="fas fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+
+    <script>
+        // 1. Remove Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => {
+                loader.style.display = 'none';
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                    offset: 100,
+                });
+            }, 500);
+        });
+
+        // 2. Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const hoverElements = document.querySelectorAll('a, button, .tilt-card');
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.borderColor = '#00f3ff';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.borderColor = '#bc13fe';
+            });
+        });
+
+        // 3. Typed.js Init
+        new Typed('#typed-text', {
+            strings: ['Engineering Student.', 'Full-Stack Developer.', 'Python & Django Dev.', 'Tech Enthusiast.', 'Problem Solver.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true,
+            cursorChar: '|',
+        });
+
+        // 4. Vanilla Tilt Init
+        VanillaTilt.init(document.querySelectorAll(".tilt-card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+        });
+
+        // 5. Navbar Sticky Blur effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg', 'bg-black/80');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-black/80');
+            }
+        });
+
+        // 6. Particles.js Init (Cyberpunk theme)
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": ["#00f3ff", "#bc13fe"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#bc13fe",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": true,
+                    "out_mode": "out"
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.8 } },
+                    "push": { "particles_nb": 3 }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // 7. Trigger Progress Bars and Counters on Scroll
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('progress-bar')) {
+                        entry.target.style.width = entry.target.getAttribute('data-width');
+                    }
+                    if (entry.target.classList.contains('stat-counter')) {
+                        const target = +entry.target.getAttribute('data-target');
+                        let count = 0;
+                        const updateCount = () => {
+                            const inc = target / 30;
+                            if (count < target) {
+                                count += inc;
+                                entry.target.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 40);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        entry.target.classList.remove('stat-counter'); 
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.progress-bar, .stat-counter').forEach(el => observer.observe(el));
+
+    </script>
+</body>
+</html>
+       
+
+
+
+                    
+
+                                
+                           
+
